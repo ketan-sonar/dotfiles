@@ -46,7 +46,8 @@ if [[ -x /opt/homebrew/bin/brew ]]; then
 fi
 eval "$(fnm env --use-on-cd --shell zsh)"
 eval "$(fzf --zsh)"
-eval "$(starship init zsh)"
+
+PROMPT="[%B%F{green}%n@mac%f%b %B%F{blue}%1~%f%b]$ "
 
 ### PLUGINS SETUP ###
 
@@ -83,14 +84,6 @@ zstyle ":completion:*" menu select
 zstyle ":completion:*" matcher-list "m:{a-z}={A-Za-z}"
 
 # Setup zsh-vi-mode
-ZVM_INSERT_MODE_CURSOR=$ZVM_CURSOR_BEAM
-ZVM_NORMAL_MODE_CURSOR=$ZVM_CURSOR_BLOCK
-ZVM_VISUAL_MODE_CURSOR=$ZVM_CURSOR_BLOCK
-
-ZVM_VI_HIGHLIGHT_BACKGROUND=none
-ZVM_VI_HIGHLIGHT_FOREGROUND=none
-ZVM_VI_HIGHLIGHT_EXTRASTYLE=none
-
 zvm_after_init() {
     # Ctrl+\ -> toggle autosuggestions (useful for screen recordings)
     bindkey '^\' autosuggest-toggle
@@ -101,6 +94,14 @@ zvm_after_init() {
     # Up/Down -> history search by substring (^[[A/^[[B are up/down arrow escape codes)
     bindkey '^[[A' history-substring-search-up
     bindkey '^[[B' history-substring-search-down
+
+    ZVM_INSERT_MODE_CURSOR=$ZVM_CURSOR_BLOCK
+    ZVM_NORMAL_MODE_CURSOR=$ZVM_CURSOR_BLOCK
+    ZVM_VISUAL_MODE_CURSOR=$ZVM_CURSOR_BLOCK
+
+    ZVM_VI_HIGHLIGHT_BACKGROUND=none
+    ZVM_VI_HIGHLIGHT_FOREGROUND=none
+    ZVM_VI_HIGHLIGHT_EXTRASTYLE=none
 }
 
 _zplugin_load jeffreytse zsh-vi-mode

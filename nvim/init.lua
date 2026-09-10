@@ -5,6 +5,7 @@ vim.opt.relativenumber = true
 vim.opt.signcolumn = "yes"
 vim.opt.winborder = "rounded"
 vim.opt.colorcolumn = "80"
+vim.opt.guicursor = ""
 
 -- Editing
 vim.opt.wrap = false
@@ -12,7 +13,7 @@ vim.opt.tabstop = 4
 vim.opt.softtabstop = 4
 vim.opt.shiftwidth = 4
 vim.opt.expandtab = true
-vim.opt.iskeyword:remove("_")
+-- vim.opt.iskeyword:remove("_")
 
 -- Search
 vim.opt.ignorecase = true
@@ -92,6 +93,15 @@ require("lazy").setup({
             end
         },
         {
+            "HCHogan/sleuth.nvim",
+            opts = {
+                modeline       = true,
+                editorconfig   = true,
+                neighbor_limit = 8,
+                max_lines      = 256,
+            },
+        },
+        {
             "nvim-treesitter/nvim-treesitter",
             build = ":TSUpdate",
         },
@@ -143,10 +153,10 @@ require("lazy").setup({
             "stevearc/conform.nvim",
             opts = {
                 formatters_by_ft = {
-                    lua = { "stylua" },
+                    lua    = { "stylua" },
                     python = { "blue" },
-                    rust = { "rustfmt" },
-                    go = { "gofmt" },
+                    rust   = { "rustfmt" },
+                    go     = { "gofmt" },
                 },
             },
             keys = {
@@ -178,6 +188,14 @@ require("lazy").setup({
                 options = {
                     section_separators = { left = "", right = "" },
                     component_separators = { left = "", right = "" },
+                },
+                sections = {
+                    lualine_b = {
+                        {
+                            "branch",
+                            icon = "",
+                        }
+                    },
                 },
             },
         },
