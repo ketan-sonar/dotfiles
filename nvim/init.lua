@@ -4,6 +4,7 @@ vim.opt.relativenumber = true
 vim.opt.signcolumn = "yes"
 vim.opt.winborder = "rounded"
 vim.opt.colorcolumn = "80"
+vim.opt.guicursor = ""
 vim.opt.wrap = false
 vim.opt.tabstop = 4
 vim.opt.softtabstop = 4
@@ -103,6 +104,8 @@ require("conform").setup({
 		python = { "ruff" },
 		rust = { "rustfmt" },
 		go = { "gofmt" },
+		c = { "clang-format" },
+		cpp = { "clang-format" },
 	},
 })
 vim.keymap.set("n", "<leader>cf", function()
@@ -140,9 +143,9 @@ vim.keymap.set("n", "<leader>w", "<cmd>update<cr>", { desc = "Save buffer" })
 vim.keymap.set("n", "<leader>o", "<cmd>update<cr><cmd>source<cr>", { desc = "Source buffer" })
 vim.keymap.set("n", "<leader>q", "<cmd>quit<cr>", { desc = "Quit window" })
 
-vim.keymap.set("v", "<C-y>", '"+y"', { desc = "Copy to system clipboard" })
-vim.keymap.set("n", "<C-p>", '"+p"', { desc = "Paste from system clipboard" })
-vim.keymap.set("v", "<C-p>", '"+P"', { desc = "Paste from system clipboard" })
+vim.keymap.set("v", "<C-y>", '"+y', { desc = "Copy to system clipboard" })
+vim.keymap.set("n", "<C-p>", '"+p', { desc = "Paste from system clipboard" })
+vim.keymap.set("v", "<C-p>", '"+P', { desc = "Paste from system clipboard" })
 
 vim.api.nvim_create_autocmd("TextYankPost", {
 	desc = "Highlight when yanking (copying) test",
