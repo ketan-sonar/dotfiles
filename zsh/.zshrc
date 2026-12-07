@@ -27,6 +27,8 @@ export GOBIN="$GOPATH/bin"
 typeset -U path
 path+=(
     "$HOME/.local/bin"
+    "$HOME/opt/nvim/bin"
+    "$(brew --prefix rustup)/bin"
     "$GOBIN"
 )
 
@@ -82,6 +84,7 @@ fpath+="$(brew --prefix)/share/zsh/site-functions"
 autoload -Uz compinit && compinit
 zstyle ":completion:*" menu select
 zstyle ":completion:*" matcher-list "m:{a-z}={A-Za-z}"
+_zplugin_load Aloxaf fzf-tab
 
 # Setup zsh-vi-mode
 zvm_after_init() {
@@ -112,3 +115,10 @@ _zplugin_load zsh-users zsh-history-substring-search
 _zplugin_load zdharma-continuum fast-syntax-highlighting
 
 unfunction _zplugin_load
+
+autoload -Uz edit-command-line
+zle -N edit-command-line
+bindkey -M vicmd 'v' edit-command-line
+
+export ANDROID_HOME="$HOME/Library/Android/sdk"
+export PATH="$PATH:$ANDROID_HOME/platform-tools"
