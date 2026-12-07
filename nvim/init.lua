@@ -4,7 +4,6 @@ vim.opt.relativenumber = true
 vim.opt.signcolumn = "yes"
 vim.opt.winborder = "rounded"
 vim.opt.colorcolumn = "80"
-vim.opt.guicursor = ""
 vim.opt.wrap = false
 vim.opt.tabstop = 4
 vim.opt.softtabstop = 4
@@ -147,11 +146,16 @@ vim.keymap.set("v", "<C-y>", '"+y', { desc = "Copy to system clipboard" })
 vim.keymap.set("n", "<C-p>", '"+p', { desc = "Paste from system clipboard" })
 vim.keymap.set("v", "<C-p>", '"+P', { desc = "Paste from system clipboard" })
 
+vim.keymap.set("n", "<leader>cl", function()
+	local mc_ns = vim.api.nvim_create_namespace("nvim.multicursor")
+	vim.api.nvim_buf_clear_namespace(0, mc_ns, 0, -1)
+end, { desc = "Clear multicursor cursors" })
+
 vim.api.nvim_create_autocmd("TextYankPost", {
 	desc = "Highlight when yanking (copying) test",
 	group = vim.api.nvim_create_augroup("highlight-yank", { clear = true }),
 	callback = function()
-		vim.highlight.on_yank()
+		vim.hl.hl_op()
 	end,
 })
 vim.keymap.set("n", "<esc>", "<cmd>nohlsearch<cr>", { desc = "Clear highlight" })
