@@ -95,7 +95,7 @@ zvm_after_init() {
     bindkey '^[[A' history-substring-search-up
     bindkey '^[[B' history-substring-search-down
 
-    ZVM_INSERT_MODE_CURSOR=$ZVM_CURSOR_BLOCK
+    ZVM_INSERT_MODE_CURSOR=$ZVM_CURSOR_BEAM
     ZVM_NORMAL_MODE_CURSOR=$ZVM_CURSOR_BLOCK
     ZVM_VISUAL_MODE_CURSOR=$ZVM_CURSOR_BLOCK
 
